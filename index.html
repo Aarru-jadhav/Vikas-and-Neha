@@ -20,10 +20,6 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background: #F4ECDD;
       font-family: Georgia, serif;
@@ -37,7 +33,7 @@
       display: none !important;
     }
 
-    /* Mobile Invitation Container */
+    /* Invitation */
 
     .invitation {
       position: relative;
@@ -45,8 +41,6 @@
       max-width: 500px;
       margin: 0 auto;
     }
-
-    /* Original Canva Aspect Ratio */
 
     .canva-wrapper {
       position: relative;
@@ -58,14 +52,13 @@
 
     .canva-wrapper iframe {
       position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      top: 0;
-      left: 0;
       border: none;
     }
 
-    /* Opening Screen */
+    /* Envelope Opening Screen */
 
     .opening-screen {
       position: fixed;
@@ -73,44 +66,63 @@
       z-index: 100;
 
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
 
-      padding: 25px;
-
       background: #F4ECDD;
-      color: #657452;
-      text-align: center;
+
+      transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
     }
 
-    .opening-screen h1 {
-      font-size: clamp(30px, 8vw, 46px);
-      font-weight: normal;
-      font-style: italic;
-      line-height: 1.4;
-      margin-bottom: 30px;
-    }
+    .envelope-button {
+      position: relative;
 
-    .open-button {
-      padding: 14px 32px;
-      background: #657452;
-      color: #FFF4DD;
-      border: 2px solid #B99A69;
-      border-radius: 30px;
-      font-size: 15px;
-      font-family: Georgia, serif;
-      letter-spacing: 1px;
+      display: block;
+
+      width: 100%;
+      max-width: 500px;
+      height: 100svh;
+
+      padding: 0;
+      border: none;
+      background: #79794C;
+      overflow: hidden;
+
       cursor: pointer;
     }
 
-    /* Music On / Off Button */
+    .envelope-button img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+    }
+
+    /* Opening Animation */
+
+    .opening-screen.opening {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Music Button */
 
     .music-button {
       position: fixed;
 
-      right: max(18px, calc((100vw - 500px) / 2 + 18px));
-      bottom: calc(24px + env(safe-area-inset-bottom));
+      right: max(
+        18px,
+        calc((100vw - 500px) / 2 + 18px)
+      );
+
+      bottom: calc(
+        24px + env(safe-area-inset-bottom)
+      );
 
       z-index: 50;
 
@@ -121,11 +133,11 @@
       width: 46px;
       height: 46px;
 
-      border-radius: 50%;
       border: 1px solid #B99A69;
+      border-radius: 50%;
 
       background: #657452;
-      color: #FFFFFF;
+      color: white;
 
       font-size: 20px;
       cursor: pointer;
@@ -149,8 +161,6 @@
 
     }
 
-    /* Canva Attribution */
-
     .attribution {
       padding: 12px;
       text-align: center;
@@ -164,6 +174,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
+      .opening-screen {
+        transition: none;
+      }
 
       .music-button.playing {
         animation: none;
@@ -179,16 +193,16 @@
 
   <!-- Original Canva Invitation -->
 
-  <main class="invitation">
+  <main class="invitation" id="invitation" hidden>
 
     <div class="canva-wrapper">
 
       <iframe
-        loading="eager"
-        src="https://www.canva.com/design/DAHe5lbqe48/TXJF9KaXWUqeEwTJnrTl2g/view?embed"
-        title="Then, Now and Always Wedding Invitation"
+        id="canvaFrame"
+        data-src="https://www.canva.com/design/DAHe5lbqe48/TXJF9KaXWUqeEwTJnrTl2g/view?embed"
+        title="Wedding Invitation"
+        allow="autoplay; fullscreen"
         allowfullscreen
-        allow="fullscreen"
       ></iframe>
 
     </div>
@@ -213,34 +227,40 @@
 
   <audio
     id="music"
-    src="./music.mp3"
+    src="./Audeo.mp3"
     loop
-    preload="metadata"
+    preload="auto"
   ></audio>
 
-  <!-- Opening Screen -->
+  <!-- Envelope Opening Screen -->
 
   <div
     class="opening-screen"
     id="openingScreen"
   >
 
-    <h1>Then, Now and Always</h1>
-
     <button
-      class="open-button"
+      class="envelope-button"
       id="openButton"
+      type="button"
+      aria-label="Tap to open wedding invitation"
     >
-      Tap to Open
+
+      <img
+        src="./envelope.png"
+        alt="Tap to open"
+      />
+
     </button>
 
   </div>
 
-  <!-- Floating Music Control -->
+  <!-- Music Control -->
 
   <button
     class="music-button"
     id="musicButton"
+    type="button"
     aria-label="Play background music"
     aria-pressed="false"
     hidden
@@ -262,31 +282,48 @@
     const musicButton =
       document.getElementById("musicButton");
 
+    const invitation =
+      document.getElementById("invitation");
+
+    const canvaFrame =
+      document.getElementById("canvaFrame");
+
     music.volume = 0.4;
 
-    // Play Background Music
+    // Play Music
 
-    async function playMusic() {
+    function playMusic() {
 
-      try {
-
-        await music.play();
-
-      } catch (error) {
+      music.play().catch((error) => {
 
         console.log(
-          "Music could not play:",
+          "Music playback error:",
           error
         );
 
-      }
+      });
+
     }
 
-    // Open Invitation
+    // Tap Envelope to Open
 
     openButton.addEventListener("click", () => {
 
-      openingScreen.hidden = true;
+      openButton.disabled = true;
+
+      // Start Music Immediately
+
+      playMusic();
+
+      // Load Canva Invitation
+
+      invitation.hidden = false;
+
+      canvaFrame.src = canvaFrame.dataset.src;
+
+      // Fade Out Envelope
+
+      openingScreen.classList.add("opening");
 
       document.body.classList.remove(
         "is-closed"
@@ -296,11 +333,15 @@
 
       window.scrollTo(0, 0);
 
-      playMusic();
+      setTimeout(() => {
 
-    });
+        openingScreen.hidden = true;
 
-    // Music On / Off
+      }, 800);
+
+    }, { once: true });
+
+    // Music ON / OFF
 
     musicButton.addEventListener("click", () => {
 
@@ -324,7 +365,7 @@
 
       musicButton.setAttribute(
         "aria-label",
-        "Pause background music"
+        "Pause music"
       );
 
       musicButton.setAttribute(
@@ -342,7 +383,7 @@
 
       musicButton.setAttribute(
         "aria-label",
-        "Play background music"
+        "Play music"
       );
 
       musicButton.setAttribute(

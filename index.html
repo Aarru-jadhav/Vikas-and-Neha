@@ -37,151 +37,219 @@
     /* Canva Invitation */
 
     .invitation {
-
       position: relative;
-
       width: 100%;
       max-width: 500px;
-
       margin: 0 auto;
-
     }
 
     .canva-wrapper {
-
       position: relative;
-
       width: 100%;
       height: 0;
-
       padding-top: 585.6515%;
-
       overflow: hidden;
-
     }
 
     .canva-wrapper iframe {
-
       position: absolute;
-
       inset: 0;
-
       width: 100%;
       height: 100%;
-
       border: none;
-
     }
 
 
     /* Envelope Opening Screen */
 
     .opening-screen {
-
       position: fixed;
-
       inset: 0;
-
       z-index: 100;
 
       display: flex;
-
       align-items: center;
-
       justify-content: center;
 
       background: #F4ECDD;
-
     }
 
     .envelope-button {
-
       position: relative;
-
       display: block;
 
       width: 100%;
-
       max-width: none;
 
       height: 100vh;
       height: 100dvh;
 
       border: none;
-
       padding: 0;
 
       background: #79794C;
 
       cursor: pointer;
-
       overflow: hidden;
-
     }
 
     .envelope-button img {
-
       display: block;
 
       width: 100%;
-
       height: 100%;
 
       object-fit: cover;
-
       object-position: center;
-
     }
 
 
     /* Full Screen Opening Video */
 
     .intro-screen {
-
       position: fixed;
-
       inset: 0;
-
       z-index: 100;
 
       display: flex;
-
       align-items: center;
-
       justify-content: center;
 
       background: #79794C;
 
       overflow: hidden;
+      touch-action: none;
 
+      transition: opacity 0.7s ease;
+    }
+
+    .intro-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .intro-container {
-
       position: relative;
 
       width: 100%;
-
       max-width: none;
 
       height: 100vh;
       height: 100dvh;
 
       overflow: hidden;
-
     }
 
     .intro-video {
-
       display: block;
 
       width: 100%;
-
       height: 100%;
 
       object-fit: cover;
-
       object-position: center;
+    }
+
+
+    /* Scroll Down Bottom Gradient */
+
+    .scroll-gradient {
+      position: absolute;
+
+      bottom: 0;
+      left: 0;
+
+      width: 100%;
+      height: 170px;
+
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.4),
+        transparent
+      );
+
+      pointer-events: none;
+    }
+
+
+    /* Scroll Down Text & Arrow */
+
+    .scroll-indicator {
+      position: absolute;
+
+      bottom: calc(
+        34px + env(safe-area-inset-bottom)
+      );
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      z-index: 10;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 12px;
+
+      background: transparent;
+      border: none;
+
+      padding: 12px 20px;
+
+      color: #FFF4DD;
+
+      cursor: pointer;
+
+      animation: scrollFade 1s ease both;
+    }
+
+    .scroll-text {
+      font-family: Georgia, serif;
+
+      font-size: 13px;
+      font-weight: normal;
+
+      letter-spacing: 3px;
+      text-transform: uppercase;
+
+      white-space: nowrap;
+    }
+
+    .scroll-arrow {
+      width: 14px;
+      height: 14px;
+
+      border-right: 2px solid #FFF4DD;
+      border-bottom: 2px solid #FFF4DD;
+
+      transform: rotate(45deg);
+
+      animation: arrowBounce 1.8s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+
+      0%, 100% {
+        transform: translateY(0) rotate(45deg);
+      }
+
+      50% {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+    }
+
+    @keyframes scrollFade {
+
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
 
     }
 
@@ -189,7 +257,6 @@
     /* Skip Video */
 
     .skip-button {
-
       position: absolute;
 
       bottom: calc(
@@ -203,24 +270,20 @@
       padding: 8px 18px;
 
       border: 1px solid #FFFFFF80;
-
       border-radius: 25px;
 
       background: #00000040;
 
       color: #FFFFFF;
-
       font-size: 12px;
 
       cursor: pointer;
-
     }
 
 
     /* Music Button */
 
     .music-button {
-
       position: fixed;
 
       right: max(
@@ -235,21 +298,16 @@
       z-index: 110;
 
       display: flex;
-
       align-items: center;
-
       justify-content: center;
 
       width: 46px;
-
       height: 46px;
 
       border: 1px solid #B99A69;
-
       border-radius: 50%;
 
       background: #657452;
-
       color: #FFFFFF;
 
       font-size: 20px;
@@ -257,33 +315,24 @@
       cursor: pointer;
 
       box-shadow: 0 3px 12px #00000025;
-
     }
 
     body.is-closed .music-button {
-
       right: 18px;
-
     }
 
     .music-button.playing {
-
       animation: musicPulse 2s infinite;
-
     }
 
     @keyframes musicPulse {
 
       0%, 100% {
-
         box-shadow: 0 0 0 0 #65745230;
-
       }
 
       50% {
-
         box-shadow: 0 0 0 7px #65745215;
-
       }
 
     }
@@ -292,23 +341,17 @@
     /* Canva Attribution */
 
     .attribution {
-
       padding: 12px;
 
       text-align: center;
-
       font-size: 10px;
 
       color: #786B55;
-
     }
 
     .attribution a {
-
       color: inherit;
-
       text-decoration: none;
-
     }
 
 
@@ -316,10 +359,14 @@
 
     @media (prefers-reduced-motion: reduce) {
 
-      .music-button.playing {
-
+      .music-button.playing,
+      .scroll-arrow,
+      .scroll-indicator {
         animation: none;
+      }
 
+      .intro-screen {
+        transition: none;
       }
 
     }
@@ -330,7 +377,8 @@
 
 <body class="is-closed">
 
-  <!-- Canva Invitation -->
+
+  <!-- Original Canva Invitation -->
 
   <main
     class="invitation"
@@ -422,12 +470,46 @@
         preload="auto"
       ></video>
 
+
+      <!-- Skip Button -->
+
       <button
         id="skipButton"
         class="skip-button"
         type="button"
       >
         Skip
+      </button>
+
+
+      <!-- Scroll Down Gradient -->
+
+      <div
+        id="scrollGradient"
+        class="scroll-gradient"
+        hidden
+      ></div>
+
+
+      <!-- Scroll Down Text on Video -->
+
+      <button
+        id="scrollIndicator"
+        class="scroll-indicator"
+        type="button"
+        aria-label="Open invitation"
+        hidden
+      >
+
+        <span class="scroll-text">
+          Scroll Down
+        </span>
+
+        <span
+          class="scroll-arrow"
+          aria-hidden="true"
+        ></span>
+
       </button>
 
     </div>
@@ -478,9 +560,17 @@
     const canvaFrame =
       document.getElementById("canvaFrame");
 
-    let opened = false;
+    const scrollIndicator =
+      document.getElementById("scrollIndicator");
 
+    const scrollGradient =
+      document.getElementById("scrollGradient");
+
+
+    let opened = false;
     let introFinished = false;
+    let videoEnded = false;
+    let touchStartY = null;
 
     music.volume = 0.4;
 
@@ -501,7 +591,7 @@
     }
 
 
-    // Show Canva Invitation
+    // Show Main Invitation
 
     function finishIntro() {
 
@@ -511,17 +601,27 @@
 
       introVideo.pause();
 
-      introScreen.hidden = true;
+      invitation.hidden = false;
+
+      introScreen.classList.add("fade-out");
 
       openingScreen.hidden = true;
 
-      invitation.hidden = false;
-
-      document.body.classList.remove(
-        "is-closed"
-      );
-
       window.scrollTo(0, 0);
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      setTimeout(() => {
+
+        introScreen.hidden = true;
+
+        document.body.classList.remove(
+          "is-closed"
+        );
+
+      }, reducedMotion ? 0 : 700);
 
     }
 
@@ -544,7 +644,7 @@
       openingScreen.hidden = true;
 
 
-      // Play Video Immediately
+      // Start Video
 
       introVideo.muted = true;
 
@@ -555,26 +655,26 @@
           error
         );
 
-        introVideo.controls = true;
+        finishIntro();
 
       });
 
 
-      // Start Background Music
+      // Start Music
 
       playMusic();
 
       musicButton.hidden = false;
 
 
-      // Preload Canva Invitation
+      // Preload Original Canva Invitation
 
       invitation.hidden = false;
 
       canvaFrame.src = canvaFrame.dataset.src;
 
 
-      // Fallback if Opening Video Is Missing
+      // Fallback
 
       if (introVideo.error) {
 
@@ -585,10 +685,100 @@
     }, { once: true });
 
 
-    // Automatically Show Invitation After Video
+    // Show Scroll Down Text After Video Ends
 
-    introVideo.addEventListener(
-      "ended",
+    introVideo.addEventListener("ended", () => {
+
+      if (introFinished) return;
+
+      videoEnded = true;
+
+      skipButton.hidden = true;
+
+      scrollIndicator.hidden = false;
+
+      scrollGradient.hidden = false;
+
+    });
+
+
+    // Click Scroll Down Arrow
+
+    scrollIndicator.addEventListener(
+      "click",
+      finishIntro
+    );
+
+
+    // Mobile Swipe Up
+
+    introScreen.addEventListener(
+      "touchstart",
+      (event) => {
+
+        if (!videoEnded || introFinished) return;
+
+        touchStartY =
+          event.touches[0].clientY;
+
+      },
+      { passive: true }
+    );
+
+
+    introScreen.addEventListener(
+      "touchend",
+      (event) => {
+
+        if (
+          !videoEnded ||
+          introFinished ||
+          touchStartY === null
+        ) return;
+
+        const touchEndY =
+          event.changedTouches[0].clientY;
+
+        const swipeDistance =
+          touchStartY - touchEndY;
+
+        touchStartY = null;
+
+        if (swipeDistance > 35) {
+
+          finishIntro();
+
+        }
+
+      },
+      { passive: true }
+    );
+
+
+    // Desktop Mouse Scroll
+
+    introScreen.addEventListener(
+      "wheel",
+      (event) => {
+
+        if (
+          videoEnded &&
+          event.deltaY > 0
+        ) {
+
+          finishIntro();
+
+        }
+
+      },
+      { passive: true }
+    );
+
+
+    // Skip Opening Video
+
+    skipButton.addEventListener(
+      "click",
       finishIntro
     );
 
@@ -604,14 +794,6 @@
       }
 
     });
-
-
-    // Skip Opening Video
-
-    skipButton.addEventListener(
-      "click",
-      finishIntro
-    );
 
 
     // Music ON / OFF

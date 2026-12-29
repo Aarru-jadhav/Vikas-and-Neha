@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <title>Then, Now and Always</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #F4ECDD;
+      font-family: Georgia, serif;
+    }
+
+    body.is-closed {
+      overflow: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Mobile Invitation Container */
+
+    .invitation {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Original Canva Aspect Ratio */
+
+    .canva-wrapper {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 585.6515%;
+      overflow: hidden;
+    }
+
+    .canva-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+    }
+
+    /* Opening Screen */
+
+    .opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      padding: 25px;
+
+      background: #F4ECDD;
+      color: #657452;
+      text-align: center;
+    }
+
+    .opening-screen h1 {
+      font-size: clamp(30px, 8vw, 46px);
+      font-weight: normal;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 30px;
+    }
+
+    .open-button {
+      padding: 14px 32px;
+      background: #657452;
+      color: #FFF4DD;
+      border: 2px solid #B99A69;
+      border-radius: 30px;
+      font-size: 15px;
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    /* Music On / Off Button */
+
+    .music-button {
+      position: fixed;
+
+      right: max(18px, calc((100vw - 500px) / 2 + 18px));
+      bottom: calc(24px + env(safe-area-inset-bottom));
+
+      z-index: 50;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 46px;
+      height: 46px;
+
+      border-radius: 50%;
+      border: 1px solid #B99A69;
+
+      background: #657452;
+      color: #FFFFFF;
+
+      font-size: 20px;
+      cursor: pointer;
+
+      box-shadow: 0 3px 12px #00000025;
+    }
+
+    .music-button.playing {
+      animation: musicPulse 2s infinite;
+    }
+
+    @keyframes musicPulse {
+
+      0%, 100% {
+        box-shadow: 0 0 0 0 #65745230;
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px #65745215;
+      }
+
+    }
+
+    /* Canva Attribution */
+
+    .attribution {
+      padding: 12px;
+      text-align: center;
+      font-size: 10px;
+      color: #786B55;
+    }
+
+    .attribution a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .music-button.playing {
+        animation: none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body class="is-closed">
+
+  <!-- Original Canva Invitation -->
+
+  <main class="invitation">
+
+    <div class="canva-wrapper">
+
+      <iframe
+        loading="eager"
+        src="https://www.canva.com/design/DAHe5lbqe48/TXJF9KaXWUqeEwTJnrTl2g/view?embed"
+        title="Then, Now and Always Wedding Invitation"
+        allowfullscreen
+        allow="fullscreen"
+      ></iframe>
+
+    </div>
+
+    <div class="attribution">
+
+      <a
+        href="https://www.canva.com/design/DAHe5lbqe48/TXJF9KaXWUqeEwTJnrTl2g/view"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Then, Now and Always
+      </a>
+
+      by Nishika Betala
+
+    </div>
+
+  </main>
+
+  <!-- Background Music -->
+
+  <audio
+    id="music"
+    src="./music.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+  <!-- Opening Screen -->
+
+  <div
+    class="opening-screen"
+    id="openingScreen"
+  >
+
+    <h1>Then, Now and Always</h1>
+
+    <button
+      class="open-button"
+      id="openButton"
+    >
+      Tap to Open
+    </button>
+
+  </div>
+
+  <!-- Floating Music Control -->
+
+  <button
+    class="music-button"
+    id="musicButton"
+    aria-label="Play background music"
+    aria-pressed="false"
+    hidden
+  >
+    ♪
+  </button>
+
+  <script>
+
+    const music =
+      document.getElementById("music");
+
+    const openingScreen =
+      document.getElementById("openingScreen");
+
+    const openButton =
+      document.getElementById("openButton");
+
+    const musicButton =
+      document.getElementById("musicButton");
+
+    music.volume = 0.4;
+
+    // Play Background Music
+
+    async function playMusic() {
+
+      try {
+
+        await music.play();
+
+      } catch (error) {
+
+        console.log(
+          "Music could not play:",
+          error
+        );
+
+      }
+    }
+
+    // Open Invitation
+
+    openButton.addEventListener("click", () => {
+
+      openingScreen.hidden = true;
+
+      document.body.classList.remove(
+        "is-closed"
+      );
+
+      musicButton.hidden = false;
+
+      window.scrollTo(0, 0);
+
+      playMusic();
+
+    });
+
+    // Music On / Off
+
+    musicButton.addEventListener("click", () => {
+
+      if (music.paused) {
+
+        playMusic();
+
+      } else {
+
+        music.pause();
+
+      }
+
+    });
+
+    music.addEventListener("play", () => {
+
+      musicButton.textContent = "Ⅱ";
+
+      musicButton.classList.add("playing");
+
+      musicButton.setAttribute(
+        "aria-label",
+        "Pause background music"
+      );
+
+      musicButton.setAttribute(
+        "aria-pressed",
+        "true"
+      );
+
+    });
+
+    music.addEventListener("pause", () => {
+
+      musicButton.textContent = "♪";
+
+      musicButton.classList.remove("playing");
+
+      musicButton.setAttribute(
+        "aria-label",
+        "Play background music"
+      );
+
+      musicButton.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+    });
+
+  </script>
+
+</body>
+
+</html>
